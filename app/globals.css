@@ -1,26 +1,255 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@layer base {
+  :root {
+    --background: 222 47% 11%;
+    --foreground: 215 20% 89%;
+    --card: 223 44% 16%;
+    --card-foreground: 215 20% 89%;
+    --popover: 223 44% 13%;
+    --popover-foreground: 215 20% 89%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 22%;
+    --secondary-foreground: 215 20% 89%;
+    --muted: 217 33% 22%;
+    --muted-foreground: 215 16% 57%;
+    --accent: 217 33% 25%;
+    --accent-foreground: 215 20% 89%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 33% 25%;
+    --input: 217 33% 22%;
+    --ring: 239 84% 67%;
+    --radius: 0.5rem;
+
+    /* FlowForge brand tokens */
+    --ff-bg: #0f172a;
+    --ff-surface: #1e293b;
+    --ff-surface-2: #263351;
+    --ff-accent: #6366f1;
+    --ff-accent-glow: rgba(99, 102, 241, 0.2);
+    --ff-text: #e2e8f0;
+    --ff-text-muted: #94a3b8;
+    --ff-border: #334155;
+    --ff-success: #22c55e;
+    --ff-error: #ef4444;
+    --ff-warning: #f59e0b;
+
+    /* Node colors */
+    --node-start: #22c55e;
+    --node-end: #ef4444;
+    --node-api: #6366f1;
+    --node-auth: #f59e0b;
+    --node-decision: #8b5cf6;
+    --node-db: #06b6d4;
+    --node-response: #10b981;
+    --node-error: #f43f5e;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-success: var(--ff-success);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--ff-bg);
+    color: var(--ff-text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--ff-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--ff-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ff-accent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── React Flow overrides ── */
+.react-flow__background {
+  background-color: var(--ff-bg) !important;
+}
+
+.react-flow__edge-path {
+  stroke: var(--ff-accent) !important;
+  stroke-width: 2 !important;
+}
+
+.react-flow__arrowhead {
+  fill: var(--ff-accent) !important;
+}
+
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  border: 2px solid var(--ff-accent) !important;
+  background: var(--ff-bg) !important;
+  transition: all 0.15s ease;
+}
+
+.react-flow__handle:hover {
+  background: var(--ff-accent) !important;
+  box-shadow: 0 0 8px var(--ff-accent-glow);
+}
+
+.react-flow__controls {
+  background: var(--ff-surface) !important;
+  border: 1px solid var(--ff-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: var(--ff-surface) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--ff-border) !important;
+  color: var(--ff-text-muted) !important;
+  fill: var(--ff-text-muted) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--ff-surface-2) !important;
+}
+
+.react-flow__minimap {
+  background: var(--ff-surface) !important;
+  border: 1px solid var(--ff-border) !important;
+  border-radius: 8px;
+}
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 8px var(--ff-accent-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 20px var(--ff-accent-glow), 0 0 40px var(--ff-accent-glow);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ── Custom component classes ── */
+.ff-card {
+  background: var(--ff-surface);
+  border: 1px solid var(--ff-border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ff-card:hover {
+  border-color: var(--ff-accent);
+  box-shadow: 0 0 20px var(--ff-accent-glow);
+}
+
+.ff-node {
+  background: var(--ff-surface);
+  border: 2px solid var(--ff-border);
+  border-radius: 10px;
+  min-width: 160px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.ff-node:hover,
+.ff-node.selected {
+  box-shadow: 0 0 14px var(--ff-accent-glow);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(51, 65, 85, 0.6);
 }
